@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Технологии уюта — отопление, котлы, тёплые полы, сантехника</title>
+<meta name="description" content="Прокладка труб, отопление, установка котлов, тёплые полы и монтаж современной сантехники."/>
+<style>
+:root{--ink:#17283a;--mut:#5d6f82;--acc:#f0642d;--blue:#1d7fd1;--bg:#fbfaf7;--line:#e8e4dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;line-height:1.2}
+.mark{width:50px;height:50px;flex:none}
+.brand b{display:block;font-size:20px}.brand em{font-style:normal;color:var(--acc)}
+.brand small{display:block;color:var(--mut);font-size:12px}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px}nav a:hover{color:var(--acc)}
+.btn{display:inline-block;padding:13px 24px;border-radius:40px;font-weight:700;background:var(--acc);color:#fff;border:2px solid var(--acc);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,100,45,.28)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero{background:radial-gradient(circle at 85% 20%,#ffe5cf 0,transparent 45%),radial-gradient(circle at 5% 90%,#dcefff 0,transparent 45%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.lead{font-size:19px;color:var(--mut);margin:20px 0 30px;max-width:540px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.art{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(23,40,58,.12))}
+section{padding:76px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--mut);margin-bottom:36px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(23,40,58,.09)}
+.badge{width:64px;height:64px;border-radius:18px;background:#fff1e8;color:var(--acc);display:grid;place-items:center;margin-bottom:18px}
+.card:nth-child(odd) .badge{background:#e8f4fd;color:var(--blue)}
+.ico{width:36px;height:36px}
+.card h3{font-size:21px;margin-bottom:8px}.card p{color:var(--mut)}
+.card ul{list-style:none;margin:16px 0}.card li:before{content:"✓";color:var(--acc);font-weight:700;margin-right:9px}
+.more{margin-top:auto;font-weight:700;color:var(--blue)}
+.white{background:#fff;border-block:1px solid var(--line)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.steps li{border-top:3px solid #ffd7c2;padding-top:18px}
+.steps span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:12px}
+.steps p{color:var(--mut);font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.rows{display:grid;gap:14px;align-content:start}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-weight:600}
+.row:hover{border-color:var(--acc)}.row .ico{color:var(--acc);flex:none}
+.social{display:flex;gap:10px;flex-wrap:wrap}.social a{display:flex;align-items:center;gap:8px;background:#e8f4fd;color:var(--blue);padding:10px 16px;border-radius:30px;font-weight:700}
+.social .ico{width:20px;height:20px}
+.cta{background:var(--ink);color:#fff;border-radius:26px;padding:36px}
+.cta p{color:#c4d0dc;margin:10px 0 24px}
+footer{border-top:1px solid var(--line);padding:30px 0;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+body.edit a[data-name]{outline:2px dashed var(--blue);outline-offset:3px;cursor:crosshair}
+body.edit{padding-bottom:130px}
+#editbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}
+#editbar span{flex:1;min-width:220px}
+#editbar button{border:0;border-radius:30px;padding:10px 16px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+#editbar button.main{background:var(--acc);color:#fff}
+@media(max-width:860px){
+ .hero .wrap,.contact{grid-template-columns:1fr}
+ nav{order:3;width:100%;overflow-x:auto;gap:20px;padding-bottom:10px}
+ header .btn{padding:9px 16px;font-size:14px}
+ section{padding:54px 0}
+}
+@media(max-width:480px){header .btn{display:none}}
+</style>
+
+<style id="fx">
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#ff9a3c,#f0532d);z-index:100}
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .25s,box-shadow .25s}
+.reveal.shown{opacity:1;translate:0 0}
+#totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:#17283a;color:#fff;font-size:22px;cursor:pointer;opacity:0;visibility:hidden;transition:.3s;z-index:50}
+#totop.shown{opacity:1;visibility:visible}
+body.edit #totop{display:none}
+.art{animation:float 6s ease-in-out infinite}
+.art path[stroke="#f0642d"]{stroke-dasharray:14 8;animation:flow 1.4s linear infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.badge svg{transition:transform .35s}.card:hover .badge svg{transform:scale(1.18) rotate(-6deg)}
+nav a.active{color:#f0642d}
+@media(prefers-reduced-motion:reduce){.art,.art path{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<a class="brand" data-name="logo-top" href="#top"><svg xmlns="http://www.w3.org/2000/svg" class="mark" viewBox="0 0 64 64" role="img" aria-label="Логотип Технологии уюта">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f0532d"/></linearGradient></defs>
+<rect width="64" height="64" rx="18" fill="url(#g1)"/>
+<path d="M12 31L32 13l20 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 36h26a4.5 4.5 0 0 1 0 9H22a4.5 4.5 0 0 0 0 9h25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="32" cy="27" r="3.5" fill="#fff"/>
+</svg><span><b>Технологии <em>уюта</em></b><small>тепло и вода в вашем доме</small></span></a>
+<nav><a data-name="menu-services" href="#services">Услуги</a><a data-name="menu-steps" href="#steps">Как работаем</a><a data-name="menu-contacts" href="#contacts">Контакты</a></nav>
+<a class="btn" data-name="button-header" href="#contacts">Оставить заявку</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div><h1>Тепло и вода в доме — <span>под ключ</span></h1>
+<p class="lead">Прокладываем трубы, монтируем отопление, котлы и тёплые полы, устанавливаем современную сантехнику.</p>
+<div class="actions"><a class="btn" data-name="button-hero" href="#contacts">Вызвать мастера</a><a class="btn ghost" data-name="button-services" href="#services">Наши услуги</a></div></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 420 380" role="img" aria-label="Дом с отоплением и тёплым полом">
+<path d="M40 170L210 40l170 130v180a14 14 0 0 1-14 14H54a14 14 0 0 1-14-14z" fill="#fff"/>
+<path d="M22 182L210 38l188 144" fill="none" stroke="#17283a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210" cy="125" r="30" fill="#e8f4fd" stroke="#1d7fd1" stroke-width="5"/><path d="M210 95v60M180 125h60" stroke="#1d7fd1" stroke-width="4"/>
+<g fill="#ffd7c2"><rect x="80" y="195" width="22" height="82" rx="11"/><rect x="108" y="195" width="22" height="82" rx="11"/><rect x="136" y="195" width="22" height="82" rx="11"/><rect x="164" y="195" width="22" height="82" rx="11"/></g>
+<rect x="258" y="190" width="76" height="96" rx="14" fill="#e8f4fd"/><circle cx="296" cy="220" r="11" fill="#1d7fd1"/><path d="M296 246c14 13 12 28 0 28s-14-15 0-28z" fill="#f0642d"/>
+<path d="M186 262h42v46h68v-22" fill="none" stroke="#f0642d" stroke-width="7" stroke-linejoin="round"/>
+<path d="M72 322h262a10 10 0 0 1 0 20H86a8 8 0 0 0 0 16h250" fill="none" stroke="#f0642d" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+</svg></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Наши услуги</h2><p class="sub">Можем взять одну задачу или всю инженерную часть дома целиком.</p>
+<div class="grid">
+<article class="card"><a class="badge" data-name="service-pipes-icon" href="#contacts" title="Прокладка труб"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h18a6 6 0 0 1 6 6v22"/><path d="M6 24h12a2 2 0 0 1 2 2v16"/><path d="M6 10v18M16 42h18"/></svg></a>
+<h3><a data-name="service-pipes-title" href="#contacts">Прокладка труб</a></h3><p>Разводка водоснабжения и канализации в квартире и частном доме, замена старых стояков и магистралей.</p>
+<ul><li>Холодная и горячая вода</li><li>Канализация</li><li>Опрессовка системы</li></ul>
+<a class="more" data-name="service-pipes-more" href="#contacts">Подробнее →</a></article>
+<article class="card"><a class="badge" data-name="service-heat-icon" href="#contacts" title="Отопление"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="7" height="26" rx="3.5"/><rect x="20.5" y="12" width="7" height="26" rx="3.5"/><rect x="34" y="12" width="7" height="26" rx="3.5"/><path d="M14 18h6.5M27.5 18H34M14 32h6.5M27.5 32H34"/></svg></a>
+<h3><a data-name="service-heat-title" href="#contacts">Отопление</a></h3><p>Проектируем и монтируем системы отопления, чтобы тепло распределялось по дому равномерно.</p>
+<ul><li>Радиаторы</li><li>Коллекторные схемы</li><li>Балансировка</li></ul>
+<a class="more" data-name="service-heat-more" href="#contacts">Подробнее →</a></article>
+<article class="card"><a class="badge" data-name="service-boiler-icon" href="#contacts" title="Котлы"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="5" width="26" height="34" rx="5"/><path d="M24 15c5 5 6 8 4 11a5 5 0 0 1-8 0c-1-3 1-4 2-6 2 2 3 1 2-5z"/><path d="M17 39v5M31 39v5M17 33h14"/></svg></a>
+<h3><a data-name="service-boiler-title" href="#contacts">Котлы</a></h3><p>Подбор по площади и виду топлива, установка, обвязка котельной и пусконаладка.</p>
+<ul><li>Газовые и электрические</li><li>Твердотопливные</li><li>Бойлеры</li></ul>
+<a class="more" data-name="service-boiler-more" href="#contacts">Подробнее →</a></article>
+<article class="card"><a class="badge" data-name="service-floor-icon" href="#contacts" title="Тёплые полы"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h30a5 5 0 0 0 0-10H12a5 5 0 0 1 0-10h30"/><path d="M14 13c-3-3 3-5 0-8M24 13c-3-3 3-5 0-8M34 13c-3-3 3-5 0-8"/></svg></a>
+<h3><a data-name="service-floor-title" href="#contacts">Тёплые полы</a></h3><p>Водяные и электрические тёплые полы с зональной регулировкой температуры.</p>
+<ul><li>Расчёт контуров</li><li>Укладка и стяжка</li><li>Терморегуляторы</li></ul>
+<a class="more" data-name="service-floor-more" href="#contacts">Подробнее →</a></article>
+<article class="card"><a class="badge" data-name="service-bath-icon" href="#contacts" title="Сантехника"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25h38v4a10 10 0 0 1-10 10H15A10 10 0 0 1 5 29z"/><path d="M11 25V11a5 5 0 0 1 10 0"/><path d="M17 14h8M13 39l-2 5M35 39l2 5"/></svg></a>
+<h3><a data-name="service-bath-title" href="#contacts">Сантехника</a></h3><p>Установка современной сантехники: от смесителя до ванной комнаты под ключ.</p>
+<ul><li>Инсталляции</li><li>Душевые и ванны</li><li>Смесители и мойки</li></ul>
+<a class="more" data-name="service-bath-more" href="#contacts">Подробнее →</a></article>
+<article class="card"><a class="badge" data-name="service-tool-icon" href="#contacts" title="Обслуживание"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 6a10 10 0 0 0-9 14L7 35a4.2 4.2 0 0 0 6 6l15-15a10 10 0 0 0 14-12l-7 7-7-2-2-7z"/></svg></a>
+<h3><a data-name="service-tool-title" href="#contacts">Обслуживание</a></h3><p>Диагностика, профилактика и ремонт установленного оборудования.</p>
+<ul><li>Сезонная проверка</li><li>Устранение протечек</li><li>Замена узлов</li></ul>
+<a class="more" data-name="service-tool-more" href="#contacts">Подробнее →</a></article>
+</div></div></section>
+<section id="steps" class="white"><div class="wrap">
+<h2>Как мы работаем</h2><p class="sub">Пять понятных шагов от звонка до тёплого дома.</p>
+<ol class="steps"><li><span>1</span><h3>Заявка</h3><p>Вы звоните или пишете, мы уточняем задачу.</p></li><li><span>2</span><h3>Выезд и замер</h3><p>Осматриваем объект и обсуждаем решения.</p></li><li><span>3</span><h3>Смета</h3><p>Согласуем состав работ, материалы и сроки.</p></li><li><span>4</span><h3>Монтаж</h3><p>Выполняем работы и убираем за собой.</p></li><li><span>5</span><h3>Проверка</h3><p>Запускаем систему и показываем, как ею пользоваться.</p></li></ol>
+</div></section>
+<section id="contacts"><div class="wrap">
+<h2>Контакты</h2><p class="sub">Расскажите о задаче, и мы договоримся о выезде.</p>
+<div class="contact">
+<div class="rows">
+<a class="row" data-name="phone" href="tel:+70000000000"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6h6l4 11-5 3a24 24 0 0 0 10 10l3-5 11 4v6a6 6 0 0 1-6 6C20 40 8 28 7 12a6 6 0 0 1 6-6z"/></svg><span>+7 (000) 000-00-00</span></a>
+<a class="row" data-name="email" href="mailto:info@example.ru"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="M7 14l17 13 17-13"/></svg><span>info@example.ru</span></a>
+<a class="row" data-name="address" href="#contacts"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44S9 30 9 19a15 15 0 0 1 30 0c0 11-15 25-15 25z"/><circle cx="24" cy="19" r="5"/></svg><span>Ваш город, улица, дом</span></a>
+<div class="social">
+<a data-name="telegram" href="#contacts"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h32a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H21l-11 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/></svg>Telegram</a>
+<a data-name="whatsapp" href="#contacts"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h32a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H21l-11 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/></svg>WhatsApp</a>
+<a data-name="vk" href="#contacts"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h32a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H21l-11 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/></svg>ВКонтакте</a>
+</div></div>
+<div class="cta"><h2>Нужен расчёт?</h2><p>Напишите площадь дома, какие работы нужны и удобное время для звонка.</p>
+<a class="btn" data-name="button-request" href="mailto:info@example.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0">Отправить заявку</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" data-name="logo-bottom" href="#top"><svg xmlns="http://www.w3.org/2000/svg" class="mark" viewBox="0 0 64 64" role="img" aria-label="Логотип Технологии уюта">
+<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f0532d"/></linearGradient></defs>
+<rect width="64" height="64" rx="18" fill="url(#g2)"/>
+<path d="M12 31L32 13l20 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 36h26a4.5 4.5 0 0 1 0 9H22a4.5 4.5 0 0 0 0 9h25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="32" cy="27" r="3.5" fill="#fff"/>
+</svg><span><b>Технологии <em>уюта</em></b><small>тепло и вода в вашем доме</small></span></a><span>© Технологии уюта</span></div></footer>
+<script>
+(function(){
+  var on = false, bar = null;
+  function normalize(v){
+    v = v.trim();
+    if(!v) return null;
+    if(/^(javascript|data|vbscript):/i.test(v)) return null;
+    if(/^(https?:|mailto:|tel:|#)/i.test(v)) return v;
+    if(/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(v)) return 'mailto:' + v;
+    if(/^\+?[\d\s()\-]{6,}$/.test(v)) return 'tel:' + v.replace(/[^\d+]/g,'');
+    if(/^[\w.\-]+\.[a-zа-я]{2,}(\/.*)?$/i.test(v)) return 'https://' + v;
+    return v;
+  }
+  function apply(a, url){
+    a.setAttribute('href', url);
+    if(/^https?:/i.test(url)){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  }
+  function ask(current){
+    var v = window.prompt('Введите ссылку: адрес сайта, телефон или e-mail', current);
+    return v === null ? null : normalize(v);
+  }
+  document.addEventListener('click', function(e){
+    if(!on || e.target.closest('#editbar')) return;
+    var a = e.target.closest('a[data-name]');
+    if(!a) return;
+    e.preventDefault();
+    var url = ask(a.getAttribute('href') || '');
+    if(url) apply(a, url);
+  }, true);
+  function linkSelection(){
+    var s = window.getSelection();
+    if(!s.rangeCount || s.isCollapsed){ window.alert('Сначала выделите слово в тексте.'); return; }
+    var r = s.getRangeAt(0), node = r.commonAncestorContainer;
+    var el = node.nodeType === 1 ? node : node.parentNode;
+    if(node.nodeType !== 3 || el.closest('a,#editbar')){ window.alert('Выделите слово внутри обычного текста (не внутри готовой ссылки).'); return; }
+    var url = ask('https://');
+    if(!url || url === 'https://') return;
+    var a = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+    a.setAttribute('data-name','custom');
+    a.setAttribute('style','color:#1d7fd1;text-decoration:underline');
+    apply(a, url);
+    r.surroundContents(a);
+    s.removeAllRanges();
+  }
+  function save(){
+    var root = document.documentElement.cloneNode(true);
+    var b = root.querySelector('#editbar'); if(b) b.parentNode.removeChild(b);
+    root.querySelector('body').removeAttribute('class');
+    root.querySelectorAll('[data-fx]').forEach(function(e){ e.parentNode.removeChild(e); });
+    root.querySelectorAll('.reveal').forEach(function(e){ e.classList.remove('reveal','shown'); e.style.transitionDelay=''; });
+    root.querySelectorAll('nav a.active').forEach(function(e){ e.classList.remove('active'); });
+    var xml = document.contentType.indexOf('xml') > -1;
+    var text = xml
+      ? '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(root)
+      : '<!DOCTYPE html>\n' + root.outerHTML;
+    var link = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+    link.href = URL.createObjectURL(new Blob([text], {type: xml ? 'application/xml' : 'text/html'}));
+    link.download = xml ? 'tehnologii-uyuta.xml' : 'index.html';
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  }
+  function button(label, fn, cls){
+    var b = document.createElementNS('http://www.w3.org/1999/xhtml', 'button');
+    b.type = 'button'; b.textContent = label; if(cls) b.className = cls;
+    b.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    b.addEventListener('click', fn);
+    bar.appendChild(b);
+  }
+  function toggle(){
+    var want = location.hash === '#edit';
+    if(want === on) return;
+    on = want;
+    document.body.classList.toggle('edit', on);
+    if(!on){ bar.parentNode.removeChild(bar); bar = null; return; }
+    bar = document.createElementNS('http://www.w3.org/1999/xhtml', 'div'); bar.id = 'editbar';
+    var t = document.createElementNS('http://www.w3.org/1999/xhtml', 'span');
+    t.textContent = 'Режим ссылок: щёлкните по значку, слову или кнопке в пунктирной рамке. Потом сохраните файл.';
+    bar.appendChild(t);
+    button('Ссылка из выделенного слова', linkSelection);
+    button('Сохранить файл', save, 'main');
+    button('Выйти', function(){ location.hash = ''; });
+    document.body.appendChild(bar);
+  }
+  window.addEventListener('hashchange', toggle);
+  toggle();
+})();
+</script>
+
+<script id="fxjs">
+(function(){
+  function make(tag,id){ var e=document.createElement(tag); e.id=id; e.setAttribute('data-fx',''); document.body.appendChild(e); return e; }
+  var bar=make('div','progress'), top=make('button','totop');
+  top.type='button'; top.textContent='↑'; top.setAttribute('aria-label','Наверх');
+  top.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  var links=document.querySelectorAll('nav a');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+    top.classList.toggle('shown',window.scrollY>500);
+    var current='';
+    document.querySelectorAll('section[id]').forEach(function(s){ if(s.getBoundingClientRect().top<window.innerHeight*0.4) current='#'+s.id; });
+    links.forEach(function(a){ a.classList.toggle('active',a.getAttribute('href')===current); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(list){
+      list.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('shown'); io.unobserve(x.target); } });
+    },{threshold:0.12});
+    document.querySelectorAll('.card,.steps li,.row,.cta,h2').forEach(function(el,i){
+      el.classList.add('reveal'); el.style.transitionDelay=(i%3)*0.1+'s'; io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
