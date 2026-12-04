@@ -8,14 +8,14 @@
   <title>Технологии уюта — инженерные решения для дома</title>
   <style>
     :root {
-      --ink: #20332f;
-      --muted: #65756f;
-      --green: #2f7161;
-      --green-dark: #245849;
-      --mint: #e6f0eb;
-      --cream: #f5f8f6;
+      --ink: #26343d;
+      --muted: #697780;
+      --green: #536f7d;
+      --green-dark: #3f5b69;
+      --mint: #e7eef1;
+      --cream: #f7f8f7;
       --white: #ffffff;
-      --line: #e1e9e4;
+      --line: #e2e7e8;
       --gold: #c9a56b;
       --shadow: 0 18px 50px rgba(37, 73, 61, .10);
       --radius: 22px;
@@ -33,8 +33,8 @@
     button, input, textarea { font: inherit; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
     .topline {
-      background: #203a33;
-      color: #e8f1ec;
+      background: #33434d;
+      color: #edf2f4;
       font-size: 13px;
     }
     .topline-inner { display:flex; justify-content:space-between; align-items:center; gap:18px; min-height:38px; }
@@ -42,7 +42,7 @@
     .topline a:hover { opacity:1; text-decoration:underline; }
     header {
       position: sticky; top:0; z-index:20;
-      background: rgba(245,248,246,.92);
+      background: rgba(247,248,247,.93);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(225,233,228,.8);
     }
@@ -51,7 +51,7 @@
     .logo {
       width:52px; height:52px; display:grid; place-items:center;
       border-radius:16px; background:var(--green); color:white;
-      box-shadow:0 8px 18px rgba(47,113,97,.20);
+      box-shadow:0 8px 18px rgba(83,111,125,.18);
     }
     .brand-name { font-weight:800; letter-spacing:-.5px; font-size:18px; line-height:1.1; }
     .brand-sub { color:var(--muted); font-size:11px; letter-spacing:1.35px; text-transform:uppercase; margin-top:5px; }
@@ -63,7 +63,7 @@
       transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
       cursor:pointer;
     }
-    .nav-cta, .btn-primary { background:var(--green); color:#fff; box-shadow:0 8px 18px rgba(47,113,97,.18); }
+    .nav-cta, .btn-primary { background:var(--green); color:#fff; box-shadow:0 8px 18px rgba(83,111,125,.16); }
     .nav-cta:hover, .btn-primary:hover { background:var(--green-dark); transform:translateY(-2px); }
     .btn-light { background:#fff; color:var(--green-dark); border:1px solid var(--line); }
     .btn-light:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
@@ -81,12 +81,12 @@
     .check { display:grid; place-items:center; width:20px;height:20px;border-radius:50%;background:#dcece4;color:var(--green);font-size:12px;font-weight:900; }
     .hero-art {
       min-height:430px; position:relative; border-radius:32px; overflow:hidden;
-      background:linear-gradient(145deg,#dcebe4 0%,#edf4ef 52%,#e1ece6 100%);
+      background:linear-gradient(145deg,#e8f0f4 0%,#f8f9f8 48%,#e9f0f2 100%);
       box-shadow:var(--shadow);
     }
     .hero-art:before {
       content:""; position:absolute; width:330px;height:330px;border-radius:50%;
-      background:rgba(255,255,255,.55); top:-85px; right:-70px;
+      background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(255,255,255,.50) 55%,rgba(255,255,255,0) 72%); top:-85px; right:-70px;
     }
     .hero-art:after {
       content:""; position:absolute; width:240px;height:240px;border-radius:50%;
@@ -122,7 +122,7 @@
     .service-card p { margin:0; color:var(--muted); font-size:14px; }
     .service-link { display:inline-flex; align-items:center; gap:8px; color:var(--green); font-size:13px; font-weight:800; margin-top:18px; }
     .service-link:hover { gap:12px; }
-    .about { background:#eaf1ed; }
+    .about { background:#edf2f3; }
     .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:65px; align-items:center; }
     .about-panel {
       min-height:340px; border-radius:30px; background:var(--green); color:white; padding:38px;
@@ -147,7 +147,7 @@
     .process-step p { color:var(--muted); font-size:14px; margin:0; }
     .contact-section { padding:22px 0 80px; }
     .contact-box {
-      background:#203a33; color:white; border-radius:30px; padding:48px;
+      background:#33434d; color:white; border-radius:30px; padding:48px;
       display:grid; grid-template-columns:1fr .8fr; gap:50px; align-items:center; overflow:hidden; position:relative;
     }
     .contact-box:after { content:""; position:absolute; width:330px;height:330px;border-radius:50%;border:1px solid rgba(255,255,255,.10);right:-120px;top:-150px; }
@@ -213,6 +213,62 @@
       html { scroll-behavior:auto; }
       *, *:before, *:after { transition:none !important; }
     }
+
+    /* Переключатель светлой и тёмной темы */
+    .theme-toggle {
+      flex:0 0 auto; width:48px; height:48px; display:grid; place-items:center;
+      border:1px solid var(--line); border-radius:15px; background:var(--white);
+      color:var(--ink); cursor:pointer; padding:0; margin-left:2px;
+      box-shadow:0 5px 16px rgba(38,52,61,.06);
+      transition:background .25s ease, border-color .25s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { transform:translateY(-2px); border-color:var(--gold); }
+    .theme-icons { display:flex; align-items:center; justify-content:center; gap:4px; }
+    .theme-icons svg { width:17px; height:17px; transition:opacity .25s ease, transform .25s ease; }
+    .theme-icons .sun-icon { color:#c99c42; }
+    .theme-icons .moon-icon { color:#718da8; }
+    .theme-toggle[aria-pressed="true"] .sun-icon { opacity:.38; transform:scale(.88); }
+    .theme-toggle[aria-pressed="false"] .moon-icon { opacity:.38; transform:scale(.88); }
+    .theme-toggle:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    html, body, header, .service-card, .social-link, .menu-toggle, .theme-toggle, .about, .art-note, .art-label {
+      transition:background-color .28s ease, color .28s ease, border-color .28s ease;
+    }
+    html[data-theme="dark"] {
+      color-scheme:dark;
+      --ink:#e7edf4;
+      --muted:#a7b5c4;
+      --green:#83aec5;
+      --green-dark:#6394ad;
+      --mint:#223541;
+      --cream:#0d1722;
+      --white:#152230;
+      --line:#2a3a49;
+      --gold:#d8b77c;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+    }
+    html[data-theme="dark"] .topline { background:#070e17; color:#d5e0eb; }
+    html[data-theme="dark"] header { background:rgba(13,23,34,.94); border-bottom-color:#263746; }
+    html[data-theme="dark"] nav { color:#d1dce7; }
+    html[data-theme="dark"] .btn-light { background:#172635; color:#dce7f0; border-color:#344656; }
+    html[data-theme="dark"] .menu-toggle { background:#152230; color:var(--ink); }
+    html[data-theme="dark"] .hero-art { background:linear-gradient(145deg,#172b3b 0%,#101d2a 48%,#1b2b38 100%); }
+    html[data-theme="dark"] .hero-art:before { background:radial-gradient(circle,rgba(180,205,225,.20) 0%,rgba(180,205,225,.08) 55%,rgba(180,205,225,0) 72%); }
+    html[data-theme="dark"] .hero-art:after { border-color:rgba(160,194,215,.18); }
+    html[data-theme="dark"] .art-label { background:rgba(17,31,44,.82); border-color:rgba(190,210,226,.18); color:#d4e4ef; }
+    html[data-theme="dark"] .art-note { background:#182735; }
+    html[data-theme="dark"] .service-card { background:#142230; }
+    html[data-theme="dark"] .about { background:#111e2a; }
+    html[data-theme="dark"] .check { background:#263e4b; color:#a5d5e9; }
+    html[data-theme="dark"] .process-step { border-top-color:#344655; }
+    html[data-theme="dark"] .contact-box { background:#172635; }
+    html[data-theme="dark"] .social-link { background:#152230; }
+    html[data-theme="dark"] .social-link:hover { background:#223541; }
+    html[data-theme="dark"] .theme-toggle { background:#152230; border-color:#344656; }
+    html[data-theme="dark"] .footer-brand { color:var(--ink); }
+    @media (max-width:900px) {
+      .theme-toggle { width:44px; height:44px; border-radius:14px; }
+      nav { margin-left:auto; }
+    }
   </style>
 </head>
 <body>
@@ -239,7 +295,7 @@
         </span>
         <span>
           <span class="brand-name">Технологии уюта</span>
-          <span class="brand-sub">Инженерные решения</span>
+          <span class="brand-sub">ТЕПЛО • КОМФОРТ • УМНЫЙ ДОМ</span>
         </span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
@@ -252,6 +308,12 @@
         <a href="#contacts">Контакты</a>
         <a class="nav-cta" href="#contacts">Обсудить проект <span>↗</span></a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить на тёмную тему" aria-pressed="false" title="Сменить тему">
+        <span class="theme-icons" aria-hidden="true">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="m16.5 3 .5 1.5L18.5 5l-1.5.5-.5 1.5L16 5.5 14.5 5l1.5-.5.5-1.5Z"/></svg>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -272,24 +334,24 @@
           </div>
         </div>
         <div class="hero-art" aria-label="Иллюстрация уютного дома и инженерных систем">
-          <span class="art-label">Технологии, которые заботятся</span>
+          <span class="art-label">Дом, в котором уютно</span>
           <svg class="house-illustration" viewBox="0 0 600 500" fill="none" role="img" aria-label="Стилизованный дом с трубами отопления">
             <ellipse cx="310" cy="425" rx="210" ry="28" fill="#BFD6CA" opacity=".55"/>
-            <path d="M135 218L300 82L465 218" stroke="#6B9887" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M175 205V383H425V205" fill="#FDFEFD" stroke="#6B9887" stroke-width="10" stroke-linejoin="round"/>
-            <path d="M255 383V278C255 253 275 233 300 233C325 233 345 253 345 278V383" fill="#DDEBE3" stroke="#6B9887" stroke-width="9"/>
-            <rect x="198" y="239" width="38" height="54" rx="7" fill="#DDEBE3" stroke="#6B9887" stroke-width="7"/>
-            <path d="M217 246V286M198 266H236" stroke="#6B9887" stroke-width="4" stroke-linecap="round"/>
-            <rect x="365" y="239" width="38" height="54" rx="7" fill="#DDEBE3" stroke="#6B9887" stroke-width="7"/>
-            <path d="M384 246V286M365 266H403" stroke="#6B9887" stroke-width="4" stroke-linecap="round"/>
+            <path d="M135 218L300 82L465 218" stroke="#718b98" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M175 205V383H425V205" fill="#FDFEFD" stroke="#718b98" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M255 383V278C255 253 275 233 300 233C325 233 345 253 345 278V383" fill="#e5eef1" stroke="#718b98" stroke-width="9"/>
+            <rect x="198" y="239" width="38" height="54" rx="7" fill="#e5eef1" stroke="#718b98" stroke-width="7"/>
+            <path d="M217 246V286M198 266H236" stroke="#718b98" stroke-width="4" stroke-linecap="round"/>
+            <rect x="365" y="239" width="38" height="54" rx="7" fill="#e5eef1" stroke="#718b98" stroke-width="7"/>
+            <path d="M384 246V286M365 266H403" stroke="#718b98" stroke-width="4" stroke-linecap="round"/>
             <path d="M178 340H240M360 340H422" stroke="#C9A56B" stroke-width="9" stroke-linecap="round"/>
             <path d="M186 360H232M368 360H414" stroke="#C9A56B" stroke-width="5" stroke-linecap="round" opacity=".65"/>
             <path d="M300 233V184C300 165 315 150 334 150H365" stroke="#C9A56B" stroke-width="10" stroke-linecap="round"/>
             <circle cx="374" cy="150" r="13" fill="#FDFEFD" stroke="#C9A56B" stroke-width="8"/>
             <path d="M385 150H425V185" stroke="#C9A56B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="425" cy="197" r="13" fill="#FDFEFD" stroke="#C9A56B" stroke-width="8"/>
-            <path d="M147 411H453" stroke="#A8C6B7" stroke-width="7" stroke-linecap="round"/>
-            <path d="M110 430H490" stroke="#C7DCD1" stroke-width="4" stroke-linecap="round"/>
+            <path d="M147 411H453" stroke="#b8cbd3" stroke-width="7" stroke-linecap="round"/>
+            <path d="M110 430H490" stroke="#d5e1e5" stroke-width="4" stroke-linecap="round"/>
             <path d="M300 113C287 130 285 139 300 149C315 139 313 130 300 113Z" fill="#C9A56B"/>
             <circle cx="115" cy="180" r="8" fill="#C9A56B" opacity=".7"/>
             <circle cx="478" cy="265" r="12" fill="#A4C5B5" opacity=".8"/>
@@ -357,7 +419,7 @@
           <div class="big-number">Тепло.</div>
           <div class="big-number">Вода.</div>
           <div class="big-number">Комфорт.</div>
-          <p>Системы, которые работают незаметно — и делают дом по-настоящему уютным.</p>
+          <p>Тепло, комфорт и инженерные решения для современного дома.</p>
           <div class="mini-lines"><span></span><span></span><span></span></div>
         </div>
         <div class="about-content">
@@ -450,6 +512,37 @@
         mainNav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+
+    // Переключение темы с сохранением выбора
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = (() => {
+      try { return localStorage.getItem('tehnologiiUyutaTheme'); }
+      catch (error) { return null; }
+    })();
+    const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let currentTheme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : (systemPrefersDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+      themeToggle.title = isDark ? 'Светлая тема' : 'Тёмная тема';
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', isDark ? '#0d1722' : '#f5f8f6');
+    }
+
+    applyTheme(currentTheme);
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try { localStorage.setItem('tehnologiiUyutaTheme', nextTheme); }
+      catch (error) { /* Тема продолжит работать до закрытия вкладки. */ }
     });
 
     // Год в подвале
